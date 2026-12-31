@@ -7,6 +7,7 @@ import boardListRoutes from './boardListRoutes'
 import screenRoutes from './screenRoutes'
 import taskImageRoutes from './taskImageRoutes'
 import taskRoutes from './taskRoutes'
+import technologyRoutes from './technologyRoutes'
 
 const router = Router()
 
@@ -25,5 +26,6 @@ router.use('/:projectId/tasks', taskRoutes)
 router.use('/:projectId/screens', screenRoutes)
 router.use('/:projectId/lists', boardListRoutes)
 router.use('/:projectId/task-images', taskImageRoutes)
+router.use('/:projectId/technologies', technologyRoutes)
 
 export default router

@@ -5,6 +5,7 @@ import * as projectLogRepository from '../repositories/projectLogRepository'
 import * as projectMemberRepository from '../repositories/projectMemberRepository'
 import * as projectRepository from '../repositories/projectRepository'
 import * as taskRepository from '../repositories/taskRepository'
+import * as technologyRepository from '../repositories/technologyRepository'
 import * as userRepository from '../repositories/userRepository'
 import * as notificationService from './notificationService'
 import type {
@@ -21,14 +22,21 @@ import { ROLE, type AuthUser } from '../types/user'
 
 const projectNotFound = () => notFound('プロジェクトが存在しません')
 
-// プロジェクトにメンバーを付ける
-const withMembers = async (projects: ProjectBase[]): Promise<Project[]> => {
-  const rows = await projectMemberRepository.findByProjectIds(projects.map((p) => p.id))
+// プロジェクトにメンバーと、使っている技術の名前を付ける
+const withRelations = async (projects: ProjectBase[]): Promise<Project[]> => {
+  const ids = projects.map((p) => p.id)
+  const [members, technologies] = await Promise.all([
+    projectMemberRepository.findByProjectIds(ids),
+    technologyRepository.findByProjectIds(ids),
+  ])
   return projects.map((project) => ({
     ...project,
-    members: rows
+    members: members
       .filter((row) => row.project_id === project.id)
       .map(({ project_id: _projectId, ...member }) => member),
+    technologies: technologies
+      .filter((row) => row.project_id === project.id)
+      .map(({ project_id: _projectId, ...technology }) => technology),
   }))
 }
 
@@ -68,14 +76,15 @@ export const logs = async (id: number): Promise<ProjectLog[]> => {
   return projectLogRepository.findByProject(id)
 }
 
-export const list = async (): Promise<Project[]> => withMembers(await projectRepository.findAll())
+export const list = async (): Promise<Project[]> =>
+  withRelations(await projectRepository.findAll())
 
 export const get = async (id: number): Promise<ProjectDetail> => {
   const project = await projectRepository.findById(id)
   const creater = await projectRepository.findCreaterById(id)
   if (!project || !creater) throw projectNotFound()
-  const [withMember] = await withMembers([project])
-  return { ...withMember, creater }
+  const [withRelation] = await withRelations([project])
+  return { ...withRelation, creater }
 }
 
 // プロジェクトとメンバーを同じトランザクションで登録する

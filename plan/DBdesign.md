@@ -233,6 +233,22 @@
 | `updater` | bigint unsigned |  | `users.id` |  |  |  |
 | `updated_at` | datetime(3) |  |  |  |  |  |
 
+## `project_technologies`（プロジェクトで使っている技術）
+
+- project_idとnameで複合ユニーク制約
+- 物理削除
+
+| 列名 | データ型 | PK | FK | NOT NULL | オートインクリメント | 備考 |
+| --- | --- | :---: | --- | :---: | :---: | --- |
+| `id` | bigint unsigned | ✓ |  | ✓ | ✓ |  |
+| `project_id` | bigint unsigned |  | `projects.id` | ✓ |  |  |
+| `name` | varchar(50) |  |  | ✓ |  | ※技術名(例: PHP)。照合順序は utf8mb4_0900_as_ci(大文字・小文字を区別しない) |
+| `version` | varchar(50) |  |  |  |  | ※バージョン(例: 8.3.36)。NULL は未設定 |
+| `creater` | bigint unsigned |  | `users.id` | ✓ |  |  |
+| `created_at` | datetime(3) |  |  | ✓ |  |  |
+| `updater` | bigint unsigned |  | `users.id` |  |  |  |
+| `updated_at` | datetime(3) |  |  |  |  |  |
+
 ## 値の決まり
 
 - users.role:1=管理者 2=リーダー 3=一般ユーザー
@@ -253,7 +269,7 @@
 
 ## DBのコメント
 
-- tags / task_tags / notifications / task_comments / user_avatars / project_logs / task_images はテーブルと列に DB のコメントを付けている(それ以外のテーブルは未設定。users は追加した列のみ)
+- tags / task_tags / notifications / task_comments / user_avatars / project_logs / task_images / project_technologies はテーブルと列に DB のコメントを付けている(それ以外のテーブルは未設定。users は追加した列のみ)
 - task_comments.type:comment(人が書いたコメント)/ create(タスクを作成したときの自動コメント)/ move(タスクを移動したときの自動コメント。誰がどこからどこへ移動したかのログ代わり)/ change(項目を変更したときの自動コメント。変更内容を1行ずつ記録)。自動コメントは削除できない
 - project_logs.type:create(作成)/ change(名前・詳細・期限・メンバーの変更)/ phase(フェーズの変更)。body は変更した項目を1行ずつ書いた文章(名前はそのときの名前)。user_id は操作した人
 - notifications.type:project_member(プロジェクトのメンバーに追加された)/ task_assignee(タスクの担当者になった)/ task_review(タスクがレビュー中になった)/ task_cancel_request(中止依頼)/ task_comment(担当しているタスクにコメントが投稿された)/ task_mention(コメントでメンションされた)/ task_deadline(担当しているタスクの期限が迫っている)。actor_id は操作した人(期限の通知は NULL)。message は通知したときの名前で作った文章。read_at が NULL なら未読
@@ -276,6 +292,7 @@ users
  │      │           ├──< task_tags >── tags(タグ)
  │      │           └── screens(画面名)
  │      ├──< screens
+ │      ├──< project_technologies(使っている技術)
  │      ├──< board_lists ──< tasks(list_id)
  │      ├──< project_logs >── users(操作した人)
  │      ├──< task_images >── tasks(修正内容の画像)

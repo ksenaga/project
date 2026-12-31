@@ -8,6 +8,7 @@ import MyTasksPage from './pages/MyTasksPage'
 import ProjectPage from './pages/ProjectPage'
 import TaskBoardPage from './pages/TaskBoardPage'
 import TaskRedirectPage from './pages/TaskRedirectPage'
+import TechnologyPage from './pages/TechnologyPage'
 import UserPage from './pages/UserPage'
 
 const LoginRoute = () => {
@@ -38,6 +39,7 @@ const App = () => {
               <Route path="/my-tasks" element={<MyTasksPage />} />
               <Route path="/projects" element={<ProjectPage />} />
               <Route path="/projects/:projectId/tasks" element={<TaskBoardPage />} />
+              <Route path="/projects/:projectId/technologies" element={<TechnologyPage />} />
               <Route path="/tasks/:taskId" element={<TaskRedirectPage />} />
               <Route path="/users" element={<UserPage />} />
             </Route>

@@ -61,6 +61,15 @@
 | 画面名編集 | `PATCH` | `/api/projects/{project_id}/screens/{id}` |
 | 画面名削除 | `DELETE` | `/api/projects/{project_id}/screens/{id}` |
 
+### 技術
+
+| 機能 | HTTPメソッド | URL |
+| --- | --- | --- |
+| 技術一覧取得 | `GET` | `/api/projects/{project_id}/technologies` |
+| 技術追加 | `POST` | `/api/projects/{project_id}/technologies` |
+| 技術編集 | `PATCH` | `/api/projects/{project_id}/technologies/{id}` |
+| 技術削除 | `DELETE` | `/api/projects/{project_id}/technologies/{id}` |
+
 ### ボードのリスト
 
 | 機能 | HTTPメソッド | URL |
@@ -439,6 +448,28 @@ JWTを使用する。
 
 #### 画面名削除 `DELETE /api/projects/{project_id}/screens/{id}`
 
+### 技術
+
+> ※プロジェクトメンバー全員(管理者は全プロジェクト)が閲覧・追加・編集・削除できる
+
+#### 技術一覧取得 `GET /api/projects/{project_id}/technologies`
+
+#### 技術追加 / 技術編集
+
+- 技術追加 `POST /api/projects/{project_id}/technologies`
+- 技術編集 `PATCH /api/projects/{project_id}/technologies/{id}`
+
+```jsonc
+{
+	"name":"PHP",	// ※追加では必須。50文字以内。同じプロジェクトで重複不可(大文字・小文字は区別しない)
+	"version":"8.3.36"	// ※任意。50文字以内。null・空文字は未設定
+}
+```
+
+> ※編集は送った項目だけ変更する
+
+#### 技術削除 `DELETE /api/projects/{project_id}/technologies/{id}`
+
 ### ユーザー
 
 #### ユーザー一覧 `GET /api/users`
@@ -526,6 +557,12 @@ Set-Cookie: token=JWT; HttpOnly; SameSite=Lax; Max-Age=86400
 				"id":1,
 				"name":"admin"
 			}
+		],
+		"technologies":[	// ※使っている技術(名前順)。バージョンは技術一覧取得で返す
+			{
+				"id":1,
+				"name":"PHP"
+			}
 		]
 	},
 	{}
@@ -556,6 +593,12 @@ Set-Cookie: token=JWT; HttpOnly; SameSite=Lax; Max-Age=86400
 		{
 			"id":1,
 			"name":"admin"
+		}
+	],
+	"technologies":[
+		{
+			"id":1,
+			"name":"PHP"
 		}
 	],
 	"creater":{
@@ -812,6 +855,42 @@ Set-Cookie: token=JWT; HttpOnly; SameSite=Lax; Max-Age=86400
 
 （なし）
 
+### 技術
+
+#### 技術一覧取得 `GET /api/projects/{project_id}/technologies`
+
+> ※名前順。version は未設定なら null
+
+```jsonc
+[
+	{
+		"id":1,
+		"name":"PHP",
+		"version":"8.3.36"
+	},
+	{}
+]
+```
+
+#### 技術追加 / 技術編集
+
+- 技術追加 `POST /api/projects/{project_id}/technologies`
+- 技術編集 `PATCH /api/projects/{project_id}/technologies/{id}`
+
+> ※2つとも同じ形
+
+```jsonc
+{
+	"id":1,
+	"name":"PHP",
+	"version":"8.3.36"
+}
+```
+
+#### 技術削除 `DELETE /api/projects/{project_id}/technologies/{id}`
+
+（なし）
+
 ### ユーザー
 
 #### ユーザー一覧 `GET /api/users`
@@ -978,6 +1057,7 @@ Set-Cookie: token=JWT; HttpOnly; SameSite=Lax; Max-Age=86400
 | "タスクが存在しません" | — |
 | "ユーザーが存在しません" | — |
 | "画面名が存在しません" | — |
+| "技術が存在しません" | — |
 | "アイコン画像が設定されていません" | アイコン画像の取得 |
 
 ### 409 Conflict
@@ -989,6 +1069,7 @@ Set-Cookie: token=JWT; HttpOnly; SameSite=Lax; Max-Age=86400
 | "ほかの人が先にこのタスクを更新しました。最新の内容を確認してから、もう一度編集してください" | タスク編集。code: TASK_UPDATED_BY_OTHERS |
 | "このユーザー名は既に使われています" | ユーザー作成・編集 |
 | "この画面名は既に登録されています" | 画面名追加・編集 |
+| "この技術は既に登録されています" | 技術追加・編集 |
 | "同じ名前のリストが既にあります" | リスト追加・名前の変更 |
 | "タスクが入っているリストは削除できません" | リスト削除 |
 | "タスクで使われている画面名は削除できません" | 画面名削除 |
@@ -1071,6 +1152,15 @@ Set-Cookie: token=JWT; HttpOnly; SameSite=Lax; Max-Age=86400
 | 画面名追加 `POST /api/projects/{project_id}/screens` | 201 | 400 or 401 or 403 or 404 or 409(重複) |
 | 画面名編集 `PATCH /api/projects/{project_id}/screens/{id}` | 200 | 400 or 401 or 403 or 404 or 409(重複) |
 | 画面名削除 `DELETE /api/projects/{project_id}/screens/{id}` | 204 | 401 or 403 or 404 or 409(タスクで使われている) |
+
+### 技術
+
+| API | 成功 | 失敗 |
+| --- | --- | --- |
+| 技術一覧取得 `GET /api/projects/{project_id}/technologies` | 200 | 401 or 403(管理者以外でプロジェクトメンバーでない) or 404 |
+| 技術追加 `POST /api/projects/{project_id}/technologies` | 201 | 400 or 401 or 403 or 404 or 409(重複) |
+| 技術編集 `PATCH /api/projects/{project_id}/technologies/{id}` | 200 | 400 or 401 or 403 or 404 or 409(重複) |
+| 技術削除 `DELETE /api/projects/{project_id}/technologies/{id}` | 204 | 401 or 403 or 404 |
 
 ### タグ
 

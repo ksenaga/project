@@ -13,6 +13,7 @@ import {
   Typography,
 } from '@mui/material'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
+import CodeIcon from '@mui/icons-material/Code'
 import EventOutlinedIcon from '@mui/icons-material/EventOutlined'
 import TableRowsOutlinedIcon from '@mui/icons-material/TableRowsOutlined'
 import TuneIcon from '@mui/icons-material/Tune'
@@ -469,6 +470,17 @@ const TaskBoardPage = () => {
               リスト
             </ToggleButton>
           </ToggleButtonGroup>
+        )}
+        {project && (
+          <Button
+            component={RouterLink}
+            to={`/projects/${projectId}/technologies`}
+            variant="outlined"
+            startIcon={<CodeIcon />}
+            sx={{ flexShrink: 0, bgcolor: 'background.paper' }}
+          >
+            技術一覧
+          </Button>
         )}
         {project && (
           <Button

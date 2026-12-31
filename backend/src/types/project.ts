@@ -1,3 +1,5 @@
+import type { TechnologyRef } from './technology'
+
 // projects テーブルの行
 export type ProjectRow = {
   id: number
@@ -51,6 +53,7 @@ export type ProjectBase = {
 // API で返すプロジェクト
 export type Project = ProjectBase & {
   members: Member[]
+  technologies: TechnologyRef[] // 使っている技術(名前だけ。バージョンは技術一覧で返す)
 }
 
 export type ProjectDetail = Project & {

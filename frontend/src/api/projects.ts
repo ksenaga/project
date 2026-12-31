@@ -1,5 +1,6 @@
 import type { ProjectPhase } from '../constants/projectPhase'
 import { request } from './client'
+import type { TechnologyRef } from './technologies'
 import type { Member } from './users'
 
 export type Project = {
@@ -11,6 +12,7 @@ export type Project = {
   // 進捗度 = done / total(total は未対応・対応中・レビュー中・完了のタスク数、done は完了のタスク数)
   progress: { done: number; total: number }
   members: Member[]
+  technologies: TechnologyRef[] // 使っている技術(名前だけ。バージョンは技術一覧で取得する)
 }
 
 export type ProjectDetail = Project & {

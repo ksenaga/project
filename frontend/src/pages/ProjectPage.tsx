@@ -3,6 +3,7 @@ import {
   Alert,
   Box,
   Button,
+  Chip,
   Container,
   IconButton,
   Link,
@@ -296,6 +297,20 @@ const ProjectPage = () => {
                   <Typography variant="body2">期限 {formatDate(project.deadline)}</Typography>
                   <DeadlineChip deadline={project.deadline} />
                 </Stack>
+
+                {/* 使っている技術(名前の表示のみ)。バージョンの確認・追加・編集は技術一覧で行う */}
+                {project.technologies.length > 0 && (
+                  <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 1.5 }}>
+                    {project.technologies.map((technology) => (
+                      <Chip
+                        key={technology.id}
+                        label={technology.name}
+                        size="small"
+                        variant="outlined"
+                      />
+                    ))}
+                  </Stack>
+                )}
 
                 <Box sx={{ mt: 1.5 }}>
                   <MemberAvatars members={project.members} />

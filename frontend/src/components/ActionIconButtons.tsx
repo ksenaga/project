@@ -3,7 +3,7 @@ import { CircularProgress, IconButton, Tooltip, type IconButtonProps } from '@mu
 import CloseIcon from '@mui/icons-material/Close'
 import SaveIcon from '@mui/icons-material/Save'
 
-type Props = Pick<IconButtonProps, 'onClick' | 'disabled' | 'type' | 'size' | 'sx'> & {
+type Props = Pick<IconButtonProps, 'onClick' | 'disabled' | 'type' | 'form' | 'size' | 'sx'> & {
   // 送信中(保存中)は、アイコンの代わりにくるくるを出して押せなくする
   loading?: boolean
 }
